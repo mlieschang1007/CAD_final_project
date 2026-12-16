@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# C++ build artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+*.log
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Archives
+*.zip
+*.tgz
+*.tar.gz
+
+# Reference PDFs (local use)
+/Project05(1).pdf
+/Project05.pdf
+/1.pdf
