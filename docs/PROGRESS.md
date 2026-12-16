@@ -122,3 +122,41 @@ width     M4     5 0 5 5 1 4 4 0 8.333
 ```
 
 手工案例 group 中 a、b 共用 R0，x 在 R1，q、s 單獨交換均無效，合併才使兩埠各剩單一來源。triangle 奇環最低 4 條，blocked 只翻 x 或 z 會新增雙埠，停在 6 條，若同時翻 x、y 可達 5 條。width 的埠寬由 (3,3) 變 (1,4)，MUX 輸入從 6 降到 4，最大寬度增加。cross 的 M3 已無雙埠。六例沒有推估實體 FPGA 效能。Linux、GCC 與大規模實驗仍未測試。
+
+## Checkpoint 5 系統化實驗
+
+起點 main 838b3ea。未發現需修正的核心錯誤，src/ 未變更。macOS 27.2.1 Darwin arm64、Apple M4 Pro、Apple Clang 21.0.0 (clang-2100.4.1.1)、CMake 4.4.3、Git 2.48.1、專案 .venv Python 3.14.7。版本僅為實測紀錄。Linux 和 GCC 尚未實測。使用 Codex 協助設計、撰寫實驗腳本與檢查資料。Python 僅標準庫，SVG 預覽使用本機既有 rsvg-convert，重現不依賴此工具。
+
+### 執行紀錄
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --clean-first
+(cd build && ctest --output-on-failure)
+./build/weighted_tests matching
+./build/weighted_tests chains
+./build/weighted_tests residual
+./build/port_tests manual
+./build/port_tests exhaustive
+./build/compare_small cases/sample.txt cases/local.txt cases/blocked.txt
+python3 -m venv .venv
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target measure
+./build/measure cases/group.txt M4
+.venv/bin/python scripts/experiment.py pilot --timeout 15
+.venv/bin/python scripts/experiment.py formal
+.venv/bin/python scripts/summarize.py
+.venv/bin/python scripts/figures.py
+.venv/bin/python scripts/check_outputs.py
+```
+
+前測 CTest 15/15，1.64 秒。三例四法 12 組通過。加入 measure 後重跑 CTest 15/15，0.14 秒，詳見 [日誌](../results/tests.txt)。試跑 24/24，正式 504/504，逾時及失敗均為 0，獨立 CLI 輸出核對 168/168。每個正式案例三次取中位數。M4 對 M1 全部 42 例平均改善 9.15%，18 例規模組平均 5.82%，1000 值組平均退步 3.02%。四張 SVG 已檢視及解析。方法、案例限制與詳細結論見 [EXPERIMENTS.md](../EXPERIMENTS.md)。
+
+### 產物
+
+- results/pilot/ 與 results/formal/ 下的 cases/、benchmarks.csv、raw.csv 保存原始案例、設定及每次量測。
+- results/formal/ 下的 summary.csv、verification.csv、paired.csv、pa.csv 保存各方法中位數、獨立核對、逐例配對及 PA 上界。
+- results/formal/ 下的 quality.csv、contributions.csv、characteristics.csv 保存分組品質與時間、貢獻與實測特性。
+- results/formal/figures/ 下的 connectivity.svg、contributions.svg、runtime.svg、characteristics.svg 由正式統計生成。
+
+僅完成實驗與分析，未製作正式研究報告或繳交包。

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="475" viewBox="0 0 760 475" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="760" height="475" fill="white"/>
+<text x="20" y="29" fill="#172e44" font-size="23" text-anchor="start" font-weight="700">Sensitivity to graph characteristics</text>
+<text x="20" y="54" fill="#465c70" font-size="16" text-anchor="start" font-weight="400">100 variables · mean paired connectivity reduction (%) over 3 seeds per row</text>
+<text x="328" y="86" fill="#172e44" font-size="16" text-anchor="middle" font-weight="700">M1 → M3</text>
+<text x="443" y="86" fill="#172e44" font-size="16" text-anchor="middle" font-weight="700">M1 → M2</text>
+<text x="558" y="86" fill="#172e44" font-size="16" text-anchor="middle" font-weight="700">M3 → M4</text>
+<text x="673" y="86" fill="#172e44" font-size="16" text-anchor="middle" font-weight="700">M1 → M4</text>
+<text x="20" y="115" fill="#172e44" font-size="16" text-anchor="start" font-weight="700">Reference</text>
+<rect x="272" y="94" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="115" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+3.01</text>
+<rect x="387" y="94" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="115" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+9.72</text>
+<rect x="502" y="94" width="112" height="33" fill="#a6ded7"/>
+<text x="558" y="115" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+8.09</text>
+<rect x="617" y="94" width="112" height="33" fill="#a6ded7"/>
+<text x="673" y="115" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.87</text>
+<text x="20" y="151" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Overlap  5.7%</text>
+<rect x="272" y="130" width="112" height="33" fill="#ffd8bd"/>
+<text x="328" y="151" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">-1.84</text>
+<rect x="387" y="130" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="151" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+9.26</text>
+<rect x="502" y="130" width="112" height="33" fill="#a6ded7"/>
+<text x="558" y="151" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+8.80</text>
+<rect x="617" y="130" width="112" height="33" fill="#e4f3f1"/>
+<text x="673" y="151" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+7.08</text>
+<text x="20" y="187" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Overlap  25.7%</text>
+<rect x="272" y="166" width="112" height="33" fill="#a6ded7"/>
+<text x="328" y="187" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+11.15</text>
+<rect x="387" y="166" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="187" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.09</text>
+<rect x="502" y="166" width="112" height="33" fill="#e4f3f1"/>
+<text x="558" y="187" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+6.20</text>
+<rect x="617" y="166" width="112" height="33" fill="#007774"/>
+<text x="673" y="187" fill="white" font-size="17" text-anchor="middle" font-weight="700">+16.67</text>
+<text x="20" y="223" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Reuse  12.25 ops/FU</text>
+<rect x="272" y="202" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="223" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+3.57</text>
+<rect x="387" y="202" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="223" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+9.05</text>
+<rect x="502" y="202" width="112" height="33" fill="#e4f3f1"/>
+<text x="558" y="223" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+7.20</text>
+<rect x="617" y="202" width="112" height="33" fill="#a6ded7"/>
+<text x="673" y="223" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.52</text>
+<text x="20" y="259" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Reuse  49 ops/FU</text>
+<rect x="272" y="238" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="259" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+1.08</text>
+<rect x="387" y="238" width="112" height="33" fill="#e4f3f1"/>
+<text x="443" y="259" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+7.83</text>
+<rect x="502" y="238" width="112" height="33" fill="#a6ded7"/>
+<text x="558" y="259" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+8.17</text>
+<rect x="617" y="238" width="112" height="33" fill="#a6ded7"/>
+<text x="673" y="259" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+9.17</text>
+<text x="20" y="295" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Fanout  1.96 reads/value</text>
+<rect x="272" y="274" width="112" height="33" fill="#a6ded7"/>
+<text x="328" y="295" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.27</text>
+<rect x="387" y="274" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="295" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+9.48</text>
+<rect x="502" y="274" width="112" height="33" fill="#a6ded7"/>
+<text x="558" y="295" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+8.88</text>
+<rect x="617" y="274" width="112" height="33" fill="#007774"/>
+<text x="673" y="295" fill="white" font-size="17" text-anchor="middle" font-weight="700">+18.23</text>
+<text x="20" y="331" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Fanout  5.88 reads/value</text>
+<rect x="272" y="310" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="331" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+1.87</text>
+<rect x="387" y="310" width="112" height="33" fill="#a6ded7"/>
+<text x="443" y="331" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.22</text>
+<rect x="502" y="310" width="112" height="33" fill="#a6ded7"/>
+<text x="558" y="331" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+8.35</text>
+<rect x="617" y="310" width="112" height="33" fill="#a6ded7"/>
+<text x="673" y="331" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+10.08</text>
+<text x="20" y="367" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Commutative  0%</text>
+<rect x="272" y="346" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="367" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+3.01</text>
+<rect x="387" y="346" width="112" height="33" fill="#eff2f5"/>
+<text x="443" y="367" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">0.00</text>
+<rect x="502" y="346" width="112" height="33" fill="#eff2f5"/>
+<text x="558" y="367" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">0.00</text>
+<rect x="617" y="346" width="112" height="33" fill="#e4f3f1"/>
+<text x="673" y="367" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+3.01</text>
+<text x="20" y="403" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Commutative  100%</text>
+<rect x="272" y="382" width="112" height="33" fill="#e4f3f1"/>
+<text x="328" y="403" fill="#172e44" font-size="17" text-anchor="middle" font-weight="700">+3.01</text>
+<rect x="387" y="382" width="112" height="33" fill="#007774"/>
+<text x="443" y="403" fill="white" font-size="17" text-anchor="middle" font-weight="700">+19.62</text>
+<rect x="502" y="382" width="112" height="33" fill="#007774"/>
+<text x="558" y="403" fill="white" font-size="17" text-anchor="middle" font-weight="700">+15.96</text>
+<rect x="617" y="382" width="112" height="33" fill="#007774"/>
+<text x="673" y="403" fill="white" font-size="17" text-anchor="middle" font-weight="700">+18.50</text>
+<text x="20" y="451" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">Reference: 11.2% overlap, 24.5 ops/FU, 3.92 reads/value, 53.2% commutative.</text>
+</svg>

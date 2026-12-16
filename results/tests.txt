@@ -1,0 +1,38 @@
+Test project build/
+      Start  1: cli_help
+ 1/15 Test  #1: cli_help .........................   Passed    0.00 sec
+      Start  2: sample
+ 2/15 Test  #2: sample ...........................   Passed    0.00 sec
+      Start  3: sample_json
+ 3/15 Test  #3: sample_json ......................   Passed    0.02 sec
+      Start  4: intervals
+ 4/15 Test  #4: intervals ........................   Passed    0.00 sec
+      Start  5: metrics
+ 5/15 Test  #5: metrics ..........................   Passed    0.00 sec
+      Start  6: invalid
+ 6/15 Test  #6: invalid ..........................   Passed    0.00 sec
+      Start  7: corruption
+ 7/15 Test  #7: corruption .......................   Passed    0.00 sec
+      Start  8: matching
+ 8/15 Test  #8: matching .........................   Passed    0.07 sec
+      Start  9: residual
+ 9/15 Test  #9: residual .........................   Passed    0.00 sec
+      Start 10: chains
+10/15 Test #10: chains ...........................   Passed    0.01 sec
+      Start 11: cofamily_cli
+11/15 Test #11: cofamily_cli .....................   Passed    0.00 sec
+      Start 12: pa_manual
+12/15 Test #12: pa_manual ........................   Passed    0.00 sec
+      Start 13: pa_exhaustive
+13/15 Test #13: pa_exhaustive ....................   Passed    0.01 sec
+      Start 14: pa_leftedge
+14/15 Test #14: pa_leftedge ......................   Passed    0.00 sec
+      Start 15: pa_cofamily
+15/15 Test #15: pa_cofamily ......................   Passed    0.00 sec
+
+100% tests passed out of 15
+
+Total Test time (real) =   0.14 sec
+matching feasible=13870 infeasible=2514
+graphs=1366 covers=2428
+cases=745 orientations=6040 greedy_above_optimum=2

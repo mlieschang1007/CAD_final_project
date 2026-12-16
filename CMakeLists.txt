@@ -46,3 +46,6 @@ foreach(method leftedge cofamily)
     add_test(NAME pa_${method} COMMAND cad5 solve --input "${CMAKE_CURRENT_SOURCE_DIR}/cases/group.txt"
              --method ${method} --pa greedy --output ${method}_group.json)
 endforeach()
+
+add_executable(measure EXCLUDE_FROM_ALL scripts/measure.cpp)
+target_link_libraries(measure PRIVATE cad5_core)

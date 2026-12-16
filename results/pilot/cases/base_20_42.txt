@@ -1,0 +1,69 @@
+CAD5 1
+FU 8
+u0 ADD
+u1 SUB
+u2 SUB
+u3 SUB
+u4 ADD
+u5 ADD
+u6 ADD
+u7 SUB
+VALUE 20
+v0 - 0 12
+v1 - 0 39
+v2 u5 3 33
+v3 u0 6 9
+v4 u7 9 45
+v5 u7 12 15
+v6 u2 15 48
+v7 u0 18 36
+v8 u3 21 24
+v9 u4 24 27
+v10 u3 27 51
+v11 u3 30 33
+v12 u6 33 42
+v13 u0 36 54
+v14 u5 39 42
+v15 u6 42 45
+v16 u5 45 48
+v17 u3 48 51
+v18 u0 51 54
+v19 u0 54 54
+OP 36
+o0 2 u5 v0 v1 -
+o1 3 u5 v0 v1 v2
+o2 5 u6 v1 v2 -
+o3 6 u0 v1 v2 v3
+o4 8 u0 v3 v0 -
+o5 9 u7 v3 v0 v4
+o6 11 u7 v0 v4 -
+o7 12 u7 v0 v4 v5
+o8 14 u4 v2 v5 -
+o9 15 u2 v2 v5 v6
+o10 17 u2 v6 v4 -
+o11 18 u0 v6 v4 v7
+o12 20 u4 v6 v7 -
+o13 21 u3 v6 v7 v8
+o14 23 u1 v8 v2 -
+o15 24 u4 v8 v2 v9
+o16 26 u0 v9 v7 -
+o17 27 u3 v9 v7 v10
+o18 29 u1 v1 v10 -
+o19 30 u3 v1 v10 v11
+o20 32 u5 v11 v2 -
+o21 33 u6 v11 v2 v12
+o22 35 u5 v7 v12 -
+o23 36 u0 v7 v12 v13
+o24 38 u3 v1 v13 -
+o25 39 u5 v1 v13 v14
+o26 41 u5 v12 v14 -
+o27 42 u6 v12 v14 v15
+o28 44 u0 v15 v4 -
+o29 45 u5 v15 v4 v16
+o30 47 u0 v16 v6 -
+o31 48 u3 v16 v6 v17
+o32 50 u2 v17 v10 -
+o33 51 u0 v17 v10 v18
+o34 53 u4 v18 v13 -
+o35 54 u0 v18 v13 v19
+END

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="760" height="420" fill="white"/>
+<text x="20" y="29" fill="#172e44" font-size="23" text-anchor="start" font-weight="700">Algorithm time (ms, log scale)</text>
+<text x="20" y="54" fill="#465c70" font-size="16" text-anchor="start" font-weight="400">Median of 3 runs per input, then median across 3 seeds. Binding + optional PA.</text>
+<rect x="51" y="73" width="13" height="13" fill="#233c65"/>
+<text x="71" y="85" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">M1  Left-edge</text>
+<rect x="226" y="73" width="13" height="13" fill="#007c83"/>
+<text x="246" y="85" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">M2  Left + PA</text>
+<rect x="401" y="73" width="13" height="13" fill="#cb5e1c"/>
+<text x="421" y="85" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">M3  k-cofamily</text>
+<rect x="576" y="73" width="13" height="13" fill="#863d89"/>
+<text x="596" y="85" fill="#172e44" font-size="16" text-anchor="start" font-weight="400">M4  k-cof. + PA</text>
+<path d="M72,356.0 L735,356.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="361.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">0.001</text>
+<path d="M72,320.0 L735,320.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="325.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">0.01</text>
+<path d="M72,284.0 L735,284.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="289.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">0.1</text>
+<path d="M72,248.0 L735,248.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="253.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">1</text>
+<path d="M72,212.0 L735,212.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="217.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">10</text>
+<path d="M72,176.0 L735,176.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="181.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">100</text>
+<path d="M72,140.0 L735,140.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="145.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">1000</text>
+<path d="M72,104.0 L735,104.0" stroke="#d4e0e6" stroke-width="1"/>
+<text x="64" y="109.0" fill="#172e44" font-size="15" text-anchor="end" font-weight="400">10000</text>
+<text x="120" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">20</text>
+<text x="231" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">50</text>
+<text x="342" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">100</text>
+<text x="453" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">200</text>
+<text x="564" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">500</text>
+<text x="675" y="379" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">1000</text>
+<circle cx="120" cy="324.9396644635276" r="3.6" fill="#233c65" stroke="white"/>
+<path d="M120,324.9396644635276 L231,313.190481093372" stroke="#233c65" stroke-width="2"/>
+<circle cx="231" cy="313.190481093372" r="3.6" fill="#233c65" stroke="white"/>
+<path d="M231,313.190481093372 L342,303.19756884225313" stroke="#233c65" stroke-width="2"/>
+<circle cx="342" cy="303.19756884225313" r="3.6" fill="#233c65" stroke="white"/>
+<path d="M342,303.19756884225313 L453,292.59550316762846" stroke="#233c65" stroke-width="2"/>
+<circle cx="453" cy="292.59550316762846" r="3.6" fill="#233c65" stroke="white"/>
+<path d="M453,292.59550316762846 L564,279.0732672274619" stroke="#233c65" stroke-width="2"/>
+<circle cx="564" cy="279.0732672274619" r="3.6" fill="#233c65" stroke="white"/>
+<path d="M564,279.0732672274619 L675,267.5799000706748" stroke="#233c65" stroke-width="2"/>
+<circle cx="675" cy="267.5799000706748" r="3.6" fill="#233c65" stroke="white"/>
+<circle cx="120" cy="306.42156633235123" r="3.6" fill="#007c83" stroke="white"/>
+<path d="M120,306.42156633235123 L231,290.92654737659126" stroke="#007c83" stroke-width="2"/>
+<circle cx="231" cy="290.92654737659126" r="3.6" fill="#007c83" stroke="white"/>
+<path d="M231,290.92654737659126 L342,274.95925315784007" stroke="#007c83" stroke-width="2"/>
+<circle cx="342" cy="274.95925315784007" r="3.6" fill="#007c83" stroke="white"/>
+<path d="M342,274.95925315784007 L453,267.52987664336104" stroke="#007c83" stroke-width="2"/>
+<circle cx="453" cy="267.52987664336104" r="3.6" fill="#007c83" stroke="white"/>
+<path d="M453,267.52987664336104 L564,254.97041369444406" stroke="#007c83" stroke-width="2"/>
+<circle cx="564" cy="254.97041369444406" r="3.6" fill="#007c83" stroke="white"/>
+<path d="M564,254.97041369444406 L675,245.47918235943084" stroke="#007c83" stroke-width="2"/>
+<circle cx="675" cy="245.47918235943084" r="3.6" fill="#007c83" stroke="white"/>
+<rect x="115" y="280.9689817106322" width="10" height="10" fill="#cb5e1c"/>
+<path d="M120,285.9689817106322 L231,253.0521111941085" stroke="#cb5e1c" stroke-width="4"/>
+<rect x="226" y="248.0521111941085" width="10" height="10" fill="#cb5e1c"/>
+<path d="M231,253.0521111941085 L342,227.56112058957868" stroke="#cb5e1c" stroke-width="4"/>
+<rect x="337" y="222.56112058957868" width="10" height="10" fill="#cb5e1c"/>
+<path d="M342,227.56112058957868 L453,200.15797851036237" stroke="#cb5e1c" stroke-width="4"/>
+<rect x="448" y="195.15797851036237" width="10" height="10" fill="#cb5e1c"/>
+<path d="M453,200.15797851036237 L564,162.64880211421948" stroke="#cb5e1c" stroke-width="4"/>
+<rect x="559" y="157.64880211421948" width="10" height="10" fill="#cb5e1c"/>
+<path d="M564,162.64880211421948 L675,131.0274227279668" stroke="#cb5e1c" stroke-width="4"/>
+<rect x="670" y="126.02742272796681" width="10" height="10" fill="#cb5e1c"/>
+<circle cx="120" cy="283.1012358337521" r="3.6" fill="#863d89" stroke="white"/>
+<path d="M120,283.1012358337521 L231,253.74488800148652" stroke="#863d89" stroke-width="2"/>
+<circle cx="231" cy="253.74488800148652" r="3.6" fill="#863d89" stroke="white"/>
+<path d="M231,253.74488800148652 L342,226.9242624962337" stroke="#863d89" stroke-width="2"/>
+<circle cx="342" cy="226.9242624962337" r="3.6" fill="#863d89" stroke="white"/>
+<path d="M342,226.9242624962337 L453,200.08402262589183" stroke="#863d89" stroke-width="2"/>
+<circle cx="453" cy="200.08402262589183" r="3.6" fill="#863d89" stroke="white"/>
+<path d="M453,200.08402262589183 L564,162.53644135498536" stroke="#863d89" stroke-width="2"/>
+<circle cx="564" cy="162.53644135498536" r="3.6" fill="#863d89" stroke="white"/>
+<path d="M564,162.53644135498536 L675,130.88355550284743" stroke="#863d89" stroke-width="2"/>
+<circle cx="675" cy="130.88355550284743" r="3.6" fill="#863d89" stroke="white"/>
+<text x="385" y="406" fill="#172e44" font-size="16" text-anchor="middle" font-weight="400">Variables (n)   ·   M3 and M4 nearly coincide</text>
+</svg>

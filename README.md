@@ -54,3 +54,21 @@ cofamily 的 JSON 另含配對總成本 pairwise_cost 與整數縮放因子 cost
 ```
 
 group 的 M2、M4 只交換 q、s，讀取連線由 4 降至 2。compare_small 輸出四組方法，時間單位為微秒。結果與限制見 [實測紀錄](docs/PROGRESS.md)。本階段使用 Codex 協助核對論文、設計案例、撰寫 C++ 與分析結果，使用本機 Apple Clang、CMake、CTest 與 Git，無外部求解器或第三方程式庫。
+
+## Checkpoint 5 系統化實驗
+
+完成上方 Release 建置及 CTest 後，可直接閱讀 [方法與結果](EXPERIMENTS.md)、[原始量測](results/formal/raw.csv)、[摘要](results/formal/summary.csv) 及 [圖表](results/formal/figures)。重跑會更新 results 下對應的實驗檔，若要保留本次數據，可在另一份乾淨工作副本重跑。
+
+從專案根目錄執行。只有實驗輔助腳本需要 Python（建議 3.9 以上，實測 3.14.7），只用標準庫，requirements.txt 無第三方相依。已有 .venv 時略過建立步驟。驗證腳本須以一般模式執行，勿用 -O 或設定 PYTHONOPTIMIZE。
+
+```sh
+cmake --build build --target measure
+python3 -m venv .venv
+.venv/bin/python scripts/experiment.py pilot --timeout 15
+.venv/bin/python scripts/experiment.py formal --timeout 60
+.venv/bin/python scripts/summarize.py
+.venv/bin/python scripts/check_outputs.py
+.venv/bin/python scripts/figures.py
+```
+
+僅重算已保存的統計與圖表可直接執行 summarize.py、figures.py。check_outputs.py 會用建置好的 cad5 逐一核對 JSON，暫存檔在 build/。measure 為額外計時目標，核心不依賴 Python。四種方法、控制變因、時間單位與已知限制見 EXPERIMENTS.md。Linux 與 GCC 尚未實測。
