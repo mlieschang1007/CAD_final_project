@@ -1,0 +1,10 @@
+{
+  "version":1,"method":"leftedge","pa":"none",
+  "register_count":3,
+  "binding":{"a":0,"b":1,"c":2,"d":2},
+  "swap":{"o1":false,"o2":false,"o3":false,"o4":false},
+  "write_connections":2,"read_connections":6,"connectivity_total":8,
+  "write_mux_count":1,"read_mux_count":2,"physical_mux_count":3,
+  "write_mux_inputs":2,"read_mux_inputs":4,"physical_mux_inputs":6,
+  "max_mux_width":2,"dual_port_count":2
+}

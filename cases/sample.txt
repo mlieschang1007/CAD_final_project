@@ -1,0 +1,15 @@
+CAD5 1
+FU 2
+u ADD
+v SUB
+VALUE 4
+a - 0 3
+b - 0 3
+c u 1 1
+d v 2 2
+OP 4
+o1 1 u a b c
+o2 2 v a b d
+o3 2 u b a -
+o4 3 u a b -
+END

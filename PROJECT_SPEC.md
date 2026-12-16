@@ -4,32 +4,66 @@ Project05.pdf 第 1–2 頁，選題 1。Chen 與 Cong，Register Binding and Po
 
 已排程、指定功能單元（FU）的直線資料流圖，先用最少暫存器完成 binding，再調整可交換運算的輸入埠以降低連線。團隊自行以 CPU C++17 實作兩階段。模型見 ALGORITHMS.md，驗證與比較見 EXPERIMENTS.md。
 
-## 預定 I/O v1
+## I/O v1
 
-規格已定，尚未實作。純文字，空白分欄，每筆一行。ID 為英數字或底線，區分大小寫，同類唯一。數量與週期為非負十進位整數。範例輸入如下。
+純文字，空白分欄，每筆一行。忽略空白行，無註解語法。ID 為一個以上 ASCII 英數字或底線，大小寫有別，同一類別不可重複。數量與週期為無正負號的十進位整數，範圍 0 到 2^64−1。嚴格依序讀取以下區段，筆數須相符。
+
+1. 固定首列 `CAD5 1`。
+2. `FU m` 後 m 列 `id type`。型別 ADD、MUL、SUB、DIV，操作繼承 FU 型別，前兩者可交換。本階段保持所有順序。
+3. `VALUE n` 後 n 列 `id producer_fu birth death`。producer_fu 必須存在或以 - 表外部輸入。每值佔暫存器，birth ≤ death。允許無讀者、單點存活和零值空圖。death 為最後讀取或指定保留週期，無需等於最後使用時間。
+4. `OP q` 後 q 列 `id cycle fu lhs rhs result`。同 FU 同週期至多一筆。fu 與兩個 operand 必須存在，允許左右同值。每次讀取均須 birth < cycle ≤ death。result 為 - 表不存回，否則必須是已宣告的內部值，恰由一個操作產生，FU 一致且 cycle = birth。外部值不可被產生。相依關係因週期嚴格遞增而無環，操作列不必排序。
+5. 固定結尾 `END`，後面只允許空白。非法格式、數量、ID、參照、型別或時序皆拒絕。
+
+### 分配及輸出
+
+按 (birth, death, ID) 升序，ID 用字典序。閉區間僅在前值 death < 後值 birth 時可依序共用，取最小空閒編號，否則從 0 起依序新增。JSON 欄位如下。
+
+| 欄位 | 定義 |
+|---|---|
+| version、method、pa | 1、leftedge、none |
+| binding、swap | 每值到暫存器編號的映射，每操作到交換旗標的映射（皆 false） |
+| register_count | 使用的不同暫存器數，等於最大同時存活數 |
+| write_connections | 對各暫存器加總不同生產 FU 數，排除外部輸入 |
+| read_connections | 對各 (FU,埠) 加總不同來源暫存器數 |
+| connectivity_total | 寫入加讀取，包含直接連線 |
+| write_mux_count、read_mux_count、physical_mux_count | 寫入、讀取及合計的邏輯 MUX 數，每個不同來源數至少 2 的目的地算一顆 |
+| write_mux_inputs、read_mux_inputs、physical_mux_inputs | 上述目的地的來源數分別加總及合計 |
+| max_mux_width | 兩類 MUX 的最大來源數，無 MUX 時為 0 |
+| dual_port_count | 各 FU 兩埠來源暫存器交集大小之和，同一暫存器可在不同 FU 分別計數 |
+
+所有來源均跨週期去重。physical_mux_count 沿用 v1 欄名，僅為邏輯估計，無面積意涵。
+
+### 完整範例
 
 ```text
 CAD5 1
-FU 1
+FU 2
 u ADD
-VALUE 3
-a - 0 1
-b - 0 1
-c u 1 2
-OP 1
-o 1 u a b c
+v SUB
+VALUE 4
+a - 0 3
+b - 0 3
+c u 1 1
+d v 2 2
+OP 4
+o1 1 u a b c
+o2 2 v a b d
+o3 2 u b a -
+o4 3 u a b -
 END
 ```
 
-依序為版本、FU 數與各列 (id type)、值數與各列 (id producer_fu birth death)、操作數與各列 (id cycle fu lhs rhs result)、END。類型 ADD、MUL、SUB、DIV，只有前兩者允許交換。producer_fu 的 - 表外部輸入，result 的 - 表不存回。每個內部值恰有一個對應結果，出生於產生週期，讀取須在出生後且不晚於死亡。死亡為最後讀取或指定輸出保留週期。所有值佔暫存器。同 FU 每週期至多一個操作。拒絕非法參照、區間、計數、重複定義及時序衝突，錯誤寫 stderr 並非零退出。
-
-預定命令為 `cad5 solve --input case.txt --method leftedge --pa none --output result.json`。method 可選 leftedge 或 cofamily，pa 可選 none 或 greedy。下列為手算的 JSON 範例，暫存器從 0 編號，swap 為相對輸入順序的交換旗標。時間由實驗腳本另記。
-
 ```json
-{"version":1,"method":"leftedge","pa":"none","register_count":3,
- "binding":{"a":0,"b":1,"c":2},"swap":{"o":false},
- "read_connections":2,"write_connections":1,"connectivity_total":3,
- "physical_mux_count":0,"physical_mux_inputs":0}
+{
+  "version":1,"method":"leftedge","pa":"none",
+  "register_count":3,
+  "binding":{"a":0,"b":1,"c":2,"d":2},
+  "swap":{"o1":false,"o2":false,"o3":false,"o4":false},
+  "write_connections":2,"read_connections":6,"connectivity_total":8,
+  "write_mux_count":1,"read_mux_count":2,"physical_mux_count":3,
+  "write_mux_inputs":2,"read_mux_inputs":4,"physical_mux_inputs":6,
+  "max_mux_width":2,"dual_port_count":2
+}
 ```
 
 ## 繳交
