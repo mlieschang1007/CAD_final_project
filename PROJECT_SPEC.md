@@ -16,11 +16,12 @@ Project05.pdf 第 1–2 頁，選題 1。Chen 與 Cong，Register Binding and Po
 
 ### 分配及輸出
 
-按 (birth, death, ID) 升序，ID 用字典序。閉區間僅在前值 death < 後值 birth 時可依序共用，取最小空閒編號，否則從 0 起依序新增。JSON 欄位如下。
+leftedge 按 (birth, death, ID) 升序，ID 用字典序。閉區間僅在前值 death < 後值 birth 時可依序共用，取最小空閒編號，否則從 0 起依序新增。JSON 欄位如下。
 
 | 欄位 | 定義 |
 |---|---|
-| version、method、pa | 1、leftedge、none |
+| version、method、pa | 1、leftedge 或 cofamily、none |
+| pairwise_cost、cost_scale | 僅 cofamily 輸出，分別為相鄰鏈邊的整數成本總和與 D，定義見 ALGORITHMS.md |
 | binding、swap | 每值到暫存器編號的映射，每操作到交換旗標的映射（皆 false） |
 | register_count | 使用的不同暫存器數，等於最大同時存活數 |
 | write_connections | 對各暫存器加總不同生產 FU 數，排除外部輸入 |

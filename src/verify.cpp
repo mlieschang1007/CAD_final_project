@@ -5,7 +5,7 @@
 #include <tuple>
 
 namespace cad5 {
-void verify_baseline(const Graph& g, const Solution& s, const Metrics& m) {
+void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
     auto require = [](bool ok, const char* msg) {
         if (!ok) throw std::runtime_error(msg);
     };

@@ -1,11 +1,11 @@
-#include "cad5.hpp"
+#include "cofamily.hpp"
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 
 namespace cad5 {
-void write_json(std::ostream& out, const Solution& s, const Metrics& m) {
+void write_json(std::ostream& out, const Solution& s, const Metrics& m, const BindingResult* result) {
     // Input IDs are restricted to ASCII letters, digits and underscores.
     auto object = [&](const auto& entries) {
         out << "{";
@@ -17,8 +17,11 @@ void write_json(std::ostream& out, const Solution& s, const Metrics& m) {
         }
         out << "}";
     };
-    out << "{\n  \"version\":1,\"method\":\"leftedge\",\"pa\":\"none\",\n  \"register_count\":"
-        << m.registers << ",\n  \"binding\":";
+    out << "{\n  \"version\":1,\"method\":\"" << (result ? "cofamily" : "leftedge")
+        << "\",\"pa\":\"none\",\n";
+    if (result)
+        out << "  \"pairwise_cost\":" << result->cost << ",\"cost_scale\":" << result->scale << ",\n";
+    out << "  \"register_count\":" << m.registers << ",\n  \"binding\":";
     object(s.binding);
     out << ",\n  \"swap\":";
     object(s.swap);
@@ -35,7 +38,7 @@ void write_json(std::ostream& out, const Solution& s, const Metrics& m) {
 int main(int argc, char** argv) try {
     if (argc == 2 && std::string(argv[1]) == "--help") {
         std::cout << "Usage: cad5 --help\n"
-                     "       cad5 solve --input FILE --method leftedge --pa none --output FILE\n";
+                     "       cad5 solve --input FILE --method METHOD --pa none --output FILE\nMETHOD: leftedge or cofamily\n";
         return 0;
     }
     if (argc != 10 || std::string(argv[1]) != "solve")
@@ -43,20 +46,22 @@ int main(int argc, char** argv) try {
     std::map<std::string, std::string> args;
     for (int i = 2; i < argc; i += 2) args.emplace(argv[i], argv[i+1]);
     if (!args.count("--input") || !args.count("--output") ||
-        args["--method"] != "leftedge" || args["--pa"] != "none")
+        (args["--method"] != "leftedge" && args["--method"] != "cofamily") || args["--pa"] != "none")
         throw std::runtime_error("invalid options, see --help");
     std::ifstream in(args.at("--input"));
     if (!in) throw std::runtime_error("cannot open input");
     const auto g = cad5::parse(in);
-    const auto s = cad5::left_edge(g);
+    const bool weighted = args.at("--method") == "cofamily";
+    const auto result = weighted ? cad5::cofamily(g) : cad5::BindingResult{cad5::left_edge(g),0,0};
+    const auto& s = result.solution;
     const auto m = cad5::evaluate(g, s);
-    cad5::verify_baseline(g, s, m);
+    cad5::verify_no_pa(g, s, m);
     const auto& path = args.at("--output");
     if (std::filesystem::exists(path) && std::filesystem::equivalent(path, args.at("--input")))
         throw std::runtime_error("output must differ from input");
     std::ofstream out(path);
     if (!out) throw std::runtime_error("cannot open output");
-    cad5::write_json(out, s, m);
+    cad5::write_json(out, s, m, weighted ? &result : nullptr);
     out.close();
     if (!out) throw std::runtime_error("output write failed");
     return 0;

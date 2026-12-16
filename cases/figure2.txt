@@ -1,0 +1,18 @@
+CAD5 1
+FU 4
+p ADD
+q MUL
+u SUB
+v DIV
+VALUE 3
+z - 0 4
+a p 1 2
+b q 3 4
+OP 6
+p1 1 p z z a
+u1 2 u a z -
+v1 2 v a z -
+q1 3 q z z b
+u2 4 u b z -
+v2 4 v b z -
+END

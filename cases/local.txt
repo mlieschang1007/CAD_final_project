@@ -1,0 +1,23 @@
+CAD5 1
+FU 4
+u ADD
+v SUB
+w MUL
+t DIV
+VALUE 6
+a - 0 1
+b - 0 1
+c - 2 3
+d - 2 3
+e - 4 5
+f - 4 5
+OP 8
+u1 1 u a b -
+t1 1 t a b -
+v1 1 v a b -
+v2 3 v d c -
+w1 3 w c d -
+w2 5 w e f -
+u2 5 u e f -
+t2 5 t e f -
+END

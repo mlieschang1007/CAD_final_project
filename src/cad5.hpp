@@ -52,6 +52,5 @@ inline bool precedes(const Value& a, const Value& b) { return a.death < b.birth;
 std::size_t minimum_registers(const Graph&);
 Solution left_edge(const Graph&);
 Metrics evaluate(const Graph&, const Solution&);
-void verify_baseline(const Graph&, const Solution&, const Metrics&);
-void write_json(std::ostream&, const Solution&, const Metrics&);
+void verify_no_pa(const Graph&, const Solution&, const Metrics&);
 }

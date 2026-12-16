@@ -21,7 +21,7 @@ Graph graph(const std::string& text) {
 Metrics run(const Graph& g) {
     auto s = left_edge(g);
     auto m = evaluate(g, s);
-    verify_baseline(g, s, m);
+    verify_no_pa(g, s, m);
     return m;
 }
 void intervals() {
@@ -100,7 +100,7 @@ void corruption() {
     auto bad = [&](auto edit) {
         auto copy = s;
         edit(copy);
-        reject([&] { verify_baseline(g,copy,m); }, "binding or order");
+        reject([&] { verify_no_pa(g,copy,m); }, "binding or order");
     };
     bad([](Solution& t) { t.binding.erase("a"); });
     bad([](Solution& t) { t.binding["extra"] = 0; });
@@ -112,12 +112,12 @@ void corruption() {
                        &Metrics::read_inputs, &Metrics::dual, &Metrics::max_width}) {
         auto wrong = m;
         ++(wrong.*field);
-        reject([&] { verify_baseline(g,s,wrong); }, "metric");
+        reject([&] { verify_no_pa(g,s,wrong); }, "metric");
     }
     std::swap(g.ops.at("x").operands[0], g.ops.at("x").operands[1]);
-    reject([&] { verify_baseline(g,s,m); }, "operand order");
+    reject([&] { verify_no_pa(g,s,m); }, "operand order");
     g.ops.at("x").fu = "absent";
-    reject([&] { verify_baseline(g,s,m); }, "unknown FU");
+    reject([&] { verify_no_pa(g,s,m); }, "unknown FU");
 }
 int main(int argc, char** argv) try {
     const std::map<std::string, void(*)()> tests{{"intervals",intervals},{"metrics",metrics},
