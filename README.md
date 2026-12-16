@@ -1,6 +1,6 @@
 # CAD Project 5
 
-Chen 與 Cong（ASP-DAC 2004）的暫存器綁定與輸入埠指派。Checkpoint 3 提供 Left-edge 基準法與 k-cofamily 加權綁定，保持輸入埠順序。核心只需 CPU 與 C++17 標準庫。
+Chen 與 Cong（ASP-DAC 2004）的暫存器綁定與輸入埠指派。Checkpoint 4 支援 Left-edge 與 k-cofamily，兩者皆可搭配貪婪埠指派。核心只需 CPU 與 C++17 標準庫。
 
 ## 編譯、測試及執行
 
@@ -27,7 +27,7 @@ cmake -E compare_files cases/sample.json build/result.json
 
 ## Checkpoint 3
 
-完成上方 Release 建置後，在專案根目錄執行以下命令。兩種方法都只支援 `--pa none`。
+完成上方 Release 建置後，在專案根目錄執行以下命令。以下範例保留原始順序。
 
 ```sh
 ./build/cad5 solve --input cases/cross.txt --method cofamily --pa none --output build/cross.json
@@ -37,4 +37,20 @@ cmake -E compare_files cases/sample.json build/result.json
 ./build/compare_small cases/sample.txt cases/figure2.txt cases/cross.txt cases/local.txt
 ```
 
-cofamily 的 JSON 另含配對總成本 pairwise_cost 與整數縮放因子 cost_scale。compare_small 會在計時外為兩種解重算相同成本。只在同一輸入內比較此值，實際連線及 MUX 由共用評估器另算。窮舉範圍、計時及反例見 [實測進度](docs/PROGRESS.md)。
+cofamily 的 JSON 另含配對總成本 pairwise_cost 與整數縮放因子 cost_scale。此成本依綁定時的初始埠計算，PA 後不更新。只在同一輸入內比較此值，實際連線及 MUX 由共用評估器另算。窮舉範圍、計時及反例見 [實測進度](docs/PROGRESS.md)。
+
+## Checkpoint 4
+
+兩種 binding 都從原始左右運算元順序開始。M1、M2 用 leftedge，M3、M4 用 cofamily。M1、M3 關閉 PA，M2、M4 開啟 greedy。從根目錄重現成組交換及小型比較：
+
+```sh
+./build/cad5 solve --input cases/group.txt --method leftedge --pa none --output build/m1.json
+./build/cad5 solve --input cases/group.txt --method leftedge --pa greedy --output build/m2.json
+./build/cad5 solve --input cases/group.txt --method cofamily --pa none --output build/m3.json
+./build/cad5 solve --input cases/group.txt --method cofamily --pa greedy --output build/m4.json
+./build/port_tests manual
+./build/port_tests exhaustive
+./build/compare_small cases/sample.txt cases/cross.txt cases/group.txt cases/triangle.txt cases/blocked.txt cases/width.txt
+```
+
+group 的 M2、M4 只交換 q、s，讀取連線由 4 降至 2。compare_small 輸出四組方法，時間單位為微秒。結果與限制見 [實測紀錄](docs/PROGRESS.md)。本階段使用 Codex 協助核對論文、設計案例、撰寫 C++ 與分析結果，使用本機 Apple Clang、CMake、CTest 與 Git，無外部求解器或第三方程式庫。

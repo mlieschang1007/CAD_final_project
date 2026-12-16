@@ -1,0 +1,12 @@
+CAD5 1
+FU 1
+u ADD
+VALUE 3
+a - 0 3
+b - 0 3
+c - 0 3
+OP 3
+x 1 u a b -
+y 2 u b c -
+z 3 u c a -
+END

@@ -5,12 +5,14 @@
 #include <tuple>
 
 namespace cad5 {
-void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
+static void verify(const Graph& g, const Solution& s, const Metrics& m, const Solution* initial) {
     auto require = [](bool ok, const char* msg) {
         if (!ok) throw std::runtime_error(msg);
     };
     require(s.binding.size() == g.values.size() && s.swap.size() == g.ops.size(),
             "incorrect solution size");
+    if (initial) require(initial->binding == s.binding && initial->swap.size() == g.ops.size(),
+                         "port assignment changed binding or operation count");
 
     // At each birth, subtract strictly earlier deaths from births so far.
     std::vector<Time> starts, ends;
@@ -38,10 +40,17 @@ void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
 
     // Reconstruct wires from producing operations and consumer records.
     std::set<std::pair<Reg, Id>> writes;
-    std::set<std::tuple<Id, unsigned, Reg>> reads;
+    std::set<std::tuple<Id, unsigned, Reg>> reads, original;
+    std::set<Id> changed, improved;
     std::set<std::pair<Id, unsigned>> seen;
     for (const auto& [id, op] : g.ops) {
-        require(g.units.count(op.fu) && s.swap.count(id) && !s.swap.at(id), "invalid FU or swap");
+        require(g.units.count(op.fu) && s.swap.count(id), "invalid FU or swap");
+        if (initial) require(!initial->swap.at(id), "incorrect initial order");
+        if (s.swap.at(id)) {
+            const auto type = g.units.at(op.fu);
+            require(initial && (type == Type::Add || type == Type::Mul), "illegal operand swap");
+            changed.insert(op.fu);
+        }
         if (op.result != "-") {
             const auto& v = g.values.at(op.result);
             require(v.producer_op == id && v.producer_fu == op.fu, "wrong producer");
@@ -56,7 +65,8 @@ void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
             const auto& op = g.ops.at(op_id);
             require(p < 2 && op.operands[p] == id && seen.emplace(op_id, p).second,
                     "wrong operand order");
-            reads.emplace(op.fu, p, s.binding.at(id));
+            original.emplace(op.fu, p, s.binding.at(id));
+            reads.emplace(op.fu, s.swap.at(op_id) ? 1-p : p, s.binding.at(id));
         }
     }
     require(seen.size() == 2 * g.ops.size(), "missing consumer");
@@ -66,8 +76,20 @@ void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
     for (const auto& w : writes) ++write_width[w.first];
     for (const auto& [fu, p, reg] : reads) {
         ++read_width[{fu, p}];
-        if (p == 0 && reads.count({fu, 1, reg})) ++dual;
+        if (p == 0 && reads.count({fu, 1, reg})) {
+            require(original.count({fu,0,reg}) && original.count({fu,1,reg}), "new dual register");
+            ++dual;
+        }
     }
+    std::size_t removed = 0;
+    for (const auto& [fu,p,reg] : original) {
+        if (p == 0 && original.count({fu,1,reg}) &&
+            !(reads.count({fu,0,reg}) && reads.count({fu,1,reg}))) {
+            improved.insert(fu);
+            ++removed;
+        }
+    }
+    require(changed == improved && original.size() == reads.size() + removed, "invalid port gain");
     auto check = [&](const auto& widths, std::size_t muxes, std::size_t inputs) {
         std::size_t count = 0, sum = 0;
         for (const auto& entry : widths) {
@@ -83,5 +105,13 @@ void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
     require(widest == m.max_width && dual == m.dual, "wrong width or dual count");
     require(writes.size() == m.writes && reads.size() == m.reads &&
             m.connections() == writes.size() + reads.size(), "wrong connectivity");
+}
+
+void verify_no_pa(const Graph& g, const Solution& s, const Metrics& m) {
+    verify(g,s,m,nullptr);
+}
+
+void verify_pa(const Graph& g, const Solution& initial, const Solution& s, const Metrics& m) {
+    verify(g,s,m,&initial);
 }
 }

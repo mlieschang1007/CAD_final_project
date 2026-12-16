@@ -1,0 +1,15 @@
+CAD5 1
+FU 1
+u MUL
+VALUE 5
+a - 0 4
+b - 0 4
+c - 0 4
+d - 0 4
+r - 0 4
+OP 4
+p 1 u r a -
+q 2 u r b -
+s 3 u c r -
+t 4 u d r -
+END

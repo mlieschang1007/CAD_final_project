@@ -4,7 +4,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(cad5_core src/parser.cpp src/binding.cpp src/evaluate.cpp src/verify.cpp src/cofamily.cpp src/flow.cpp)
+add_library(cad5_core src/parser.cpp src/binding.cpp src/evaluate.cpp src/verify.cpp src/cofamily.cpp src/flow.cpp src/ports.cpp)
 target_include_directories(cad5_core PUBLIC src)
 add_executable(cad5 src/main.cpp)
 target_link_libraries(cad5 PRIVATE cad5_core)
@@ -35,3 +35,14 @@ add_test(NAME cofamily_cli COMMAND cad5 solve --input "${CMAKE_CURRENT_SOURCE_DI
 
 add_executable(compare_small tests/compare.cpp)
 target_link_libraries(compare_small PRIVATE cad5_core)
+
+add_executable(port_tests tests/ports.cpp)
+target_link_libraries(port_tests PRIVATE cad5_core)
+foreach(group manual exhaustive)
+    add_test(NAME pa_${group} COMMAND port_tests ${group})
+    set_tests_properties(pa_${group} PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" TIMEOUT 60)
+endforeach()
+foreach(method leftedge cofamily)
+    add_test(NAME pa_${method} COMMAND cad5 solve --input "${CMAKE_CURRENT_SOURCE_DIR}/cases/group.txt"
+             --method ${method} --pa greedy --output ${method}_group.json)
+endforeach()

@@ -9,7 +9,7 @@ Project05.pdf 第 1–2 頁，選題 1。Chen 與 Cong，Register Binding and Po
 純文字，空白分欄，每筆一行。忽略空白行，無註解語法。ID 為一個以上 ASCII 英數字或底線，大小寫有別，同一類別不可重複。數量與週期為無正負號的十進位整數，範圍 0 到 2^64−1。嚴格依序讀取以下區段，筆數須相符。
 
 1. 固定首列 `CAD5 1`。
-2. `FU m` 後 m 列 `id type`。型別 ADD、MUL、SUB、DIV，操作繼承 FU 型別，前兩者可交換。本階段保持所有順序。
+2. `FU m` 後 m 列 `id type`。型別 ADD、MUL、SUB、DIV，操作繼承 FU 型別，前兩者可交換。初始 lhs 接埠 0，rhs 接埠 1。
 3. `VALUE n` 後 n 列 `id producer_fu birth death`。producer_fu 必須存在或以 - 表外部輸入。每值佔暫存器，birth ≤ death。允許無讀者、單點存活和零值空圖。death 為最後讀取或指定保留週期，無需等於最後使用時間。
 4. `OP q` 後 q 列 `id cycle fu lhs rhs result`。同 FU 同週期至多一筆。fu 與兩個 operand 必須存在，允許左右同值。每次讀取均須 birth < cycle ≤ death。result 為 - 表不存回，否則必須是已宣告的內部值，恰由一個操作產生，FU 一致且 cycle = birth。外部值不可被產生。相依關係因週期嚴格遞增而無環，操作列不必排序。
 5. 固定結尾 `END`，後面只允許空白。非法格式、數量、ID、參照、型別或時序皆拒絕。
@@ -20,9 +20,9 @@ leftedge 按 (birth, death, ID) 升序，ID 用字典序。閉區間僅在前值
 
 | 欄位 | 定義 |
 |---|---|
-| version、method、pa | 1、leftedge 或 cofamily、none |
-| pairwise_cost、cost_scale | 僅 cofamily 輸出，分別為相鄰鏈邊的整數成本總和與 D，定義見 ALGORITHMS.md |
-| binding、swap | 每值到暫存器編號的映射，每操作到交換旗標的映射（皆 false） |
+| version、method、pa | 1、leftedge 或 cofamily、none 或 greedy |
+| pairwise_cost、cost_scale | 僅 cofamily 輸出，分別為初始埠順序下相鄰鏈邊的整數成本總和與 D，定義見 ALGORITHMS.md |
+| binding、swap | 每值到暫存器編號的映射，每操作到交換旗標的映射。none 皆 false，greedy 的 true 表示相對原始輸入交換左右埠，限 ADD、MUL |
 | register_count | 使用的不同暫存器數，等於最大同時存活數 |
 | write_connections | 對各暫存器加總不同生產 FU 數，排除外部輸入 |
 | read_connections | 對各 (FU,埠) 加總不同來源暫存器數 |
