@@ -13,3 +13,7 @@
 版本查詢使用 `sw_vers`、`uname -sm`、`clang++ --version`、`cmake --version`、`python3 --version`、`git --version`。
 
 本機依 README 執行 `cmake -S . -B build`、`cmake --build build` 成功，`./build/cad5 --help` 正常，`(cd build && ctest --output-on-failure)` 通過 1/1（cli_help）。`./build/cad5 solve` 退出碼 1，符合尚未提供此命令的預期。僅驗證 macOS ARM64 啟動。未測 Linux、GCC、CMake 下限或演算法正確性。
+
+## 交付版本
+
+Checkpoint 5 正式實驗使用上述 macOS 環境，CPU 為 Apple M4 Pro，Release 單執行緒。Checkpoint 6A 從新建置目錄重跑 15 項 CTest 均通過，範例 JSON 與預期相符。Linux、GCC 與最低工具版本尚未實測。重現命令見 README.md。

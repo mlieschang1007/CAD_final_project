@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<title>暫存器綁定與輸入埠指派對多工器連線的影響</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#182e42;font:10.6pt/1.57 "PingFang TC","Noto Sans CJK TC",sans-serif;-webkit-print-color-adjust:exact}
+section{position:relative;width:210mm;height:296.8mm;padding:13mm 16mm 16mm;break-after:page}section:last-of-type{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font:bold 9pt Arial;letter-spacing:1px;color:#146f71}
+header{border-top:3px solid;padding-top:7px;margin-bottom:18px}
+footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #b8cbd1;padding-top:7px;color:#536778}
+h1,h2,h3,p{margin:0}h1{font-size:24pt;line-height:1.3;letter-spacing:.4px}h2{font-size:20pt;margin:0 0 10px}h3{font-size:13pt;color:#006c6c;margin:15px 0 5px}p{margin:5px 0 9px;text-align:justify}
+.lead{font-size:11.4pt;background:#ebf5f4;padding:13px 16px;border-left:4px solid #117678;margin:16px 0}
+small,.caption{font-size:9.2pt;color:#456074;line-height:1.45}.eq{text-align:center;font:italic 13pt Georgia,serif;padding:7px 0;color:#006c6c}
+table{width:100%;border-collapse:collapse;font-size:10pt;font-variant-numeric:tabular-nums;margin:8px 0}td,th{padding:5px 8px;text-align:right;border-bottom:1px solid #d1dee3}th{background:#19384e;color:white;font-weight:500}td:first-child,th:first-child,.left td,.left th{text-align:left}tr:nth-child(odd) td{background:#eff4f6}tr:last-child td{border-bottom:1.5px solid #52898b}
+.flow{display:flex;align-items:center;justify-content:space-between;font-size:10pt;text-align:center;margin:12px 0 6px}.flow div{background:#e6f3f1;padding:10px 12px;color:#005e61;font-weight:600}.flow b{color:#127771}
+img{display:block;margin:auto;width:100%}.pair{display:grid;grid-template-columns:66% 1fr;gap:13px;align-items:center;margin:6px 0 10px}.pair p{font-size:10pt;text-align:left}
+.ref{font-size:9.4pt;line-height:1.5}.tag{font:bold 10pt Arial;color:#157575;margin:12px 0}
+</style>
+<section>
+<header><span>CAD DESIGN PROJECT 5</span><span>01　/　PROBLEM</span></header>
+<h1>暫存器綁定與輸入埠指派<br>對多工器連線的影響</h1>
+<div class="tag">REGISTER BINDING &amp; PORT ASSIGNMENT　 /　 ASP-DAC 2004</div>
+<small>組員姓名與學號待補</small>
+<div class="lead"><b>摘要　</b>在已排程的資料流圖上，我們自行實作 Chen 與 Cong [1] 的加權暫存器綁定與貪婪輸入埠指派，並以 Left-edge 作為基準。42 個合成案例中，完整方法在暫存器數保持最少的條件下，逐例平均減少 9.15% 的總連線。單看六種規模的 18 個基準案例，改善為 5.82%。在 1,000 個值的三例中，平均連線反而增加 3.02%。實驗顯示，估計兩值共用的收益，無法完整反映長鏈累積的連線成本。</div>
+<h3>1　問題與研究目標</h3>
+<p>在高階合成中，多筆資料可在不同週期共用暫存器。這樣能節省儲存資源，卻可能讓同一個暫存器接收多個功能單元（FU）的結果，或讓 FU 的輸入埠需要選擇更多來源。我們研究兩個問題：在暫存器數已達下界時，加權綁定能否減少連線？固定綁定後，交換可交換運算的左右輸入又能帶來多少改善？</p>
+<h3>1.1　資料模型與最少暫存器數</h3>
+<p>輸入是已知排程與 FU 綁定、沒有分支或迴圈的二元資料流圖。每個值 i 的存活時間為閉區間 [bᵢ, dᵢ]。內部值在產生週期出生，讀取須晚於出生且不晚於死亡。前值死亡與後值出生同週期時不得共用。外部輸入也占用暫存器。</p>
+<div class="eq">k = max<sub>t</sub> ∑<sub>i</sub> 1[bᵢ ≤ t ≤ dᵢ]</div>
+<p>同一時刻的存活峰值 k 是暫存器數的下界。Left-edge 依出生、死亡及 ID 升序處理，優先使用最小空閒編號。需要開新暫存器時，其餘暫存器都仍被占用，故這個基準法可以達到 k。</p>
+<h3>1.2　如何計算連線與多工器</h3>
+<p>每個暫存器的寫入來源是不同的生產 FU，排除外部輸入；每個 FU 輸入埠的讀取來源是不同的暫存器。對每個目的地分別跨週期去重，寫入與讀取來源數加總得到總連線 C。單一來源也算一條線。僅有至少兩個來源的目的地才計一顆邏輯 MUX，這些位置的來源數加總為 MUX 輸入數，最大值為最大寬度。</p>
+<footer><span>CAD 05　 /　MULTIPLEXER OPTIMIZATION</span><span>1 / 5</span></footer>
+</section>
+<section>
+<header><span>CAD DESIGN PROJECT 5</span><span>02　/　METHODS</span></header>
+<h2>固定暫存器數，分兩階段降低連線</h2>
+<div class="flow"><div>排程與 FU<br>資料存活區間</div>→<div>峰值 k<br>嚴格相容關係</div>→<div>Left-edge 或<br>加權鏈覆蓋</div>→<div>固定或交換<br>輸入埠</div>→<div>連線評估<br>獨立驗證</div></div>
+<div class="caption">圖 1　兩種綁定共用輸入與評估流程。只有加權方法需要建立完整相容圖。</div>
+<h3>2.1　由 k-cofamily 到固定流量的鏈覆蓋</h3>
+<p>依 [1] 第 III 節，若 dᵢ &lt; bⱼ，建立 i → j，包含傳遞邊。一條鏈內的值可共用一個暫存器。對 n 個值各建左右頂點 xᵢ、yᵢ，加入零成本的 s → xᵢ 和 yᵢ → t，並為相容值加入成本 cᵢⱼ 的 xᵢ → yⱼ。所有邊容量為 1。選取 F = n − k 條相容邊後，每值至多一個前驅與後繼。時間嚴格遞增排除環，從無前驅者開始走訪，連同孤點恰得 n − F = k 條鏈。</p>
+<p>原文加入成本 −1 的自反邊及大常數 L。我們只送 F 單位的真相容邊流量，Left-edge 的鏈提供可行解。所有候選的偏移量 −FL 相同，故同時省略自反邊與 L，並獨立核對鏈數、覆蓋和鏈上成本。</p>
+<h3>2.2　兩值共用的成本模型</h3>
+<p>原式 wᵢⱼ = −(N + αT + βU) − L。以初始埠順序計算，Pᵢ 為值 i 的不同下游 (FU, 埠) 集合。只看這兩個值，N 為共同埠數 |Pᵢ ∩ Pⱼ|，若兩值由不同的內部 FU 產生則再減 1，反映新增寫入 MUX。T = |Pᵢ| + |Pⱼ|，U 為不同下游 FU 的聯集大小。例如兩個不同生產者共用兩個目的埠，讀取少兩顆、寫入多一顆，淨省一顆。</p>
+<div class="eq">Bᵢⱼ = 2T + U　　D = F max(Bᵢⱼ) + 1　　cᵢⱼ = −(D N + Bᵢⱼ)</div>
+<p>無邊時取最大次項為零。所有 F 邊次項總和最多 D − 1，故一單位的總估計節省必定優先。α = 2/D、β = 1/D 為本專案設定。自行實作逐次最短增廣路，在初始分層圖依拓撲順序求勢能，再以 Dijkstra 搜尋約化成本並允許反向改配。省略容量縮放。設流網路有 V 點、E 邊，流求解時間上界為 O(V + E + F(V + E) log(E + 2))，空間為 O(V + E)。</p>
+<h3>2.3　固定綁定後的貪婪埠指派（PA）</h3>
+<p>兩埠來源集合 S₀、S₁ 的讀取成本等於聯集大小加交集大小。固定綁定後聯集不變。依 [1] 第 IV 節，對交集中的每個暫存器試兩個目標埠，將相反埠上的相關 ADD、MUL 成組交換。SUB、DIV 不動，同源雙輸入不可消除。候選只有在消除目標、不新增雙埠暫存器且讀取連線下降時才保留。每輪選降幅最大者，其餘副本捨棄，至無改善為止。原文隨機初始化，我們固定輸入順序，以整組試換處理原文未詳列的混合訊號。</p>
+<footer><span>CAD 05　 /　MULTIPLEXER OPTIMIZATION</span><span>2 / 5</span></footer>
+</section>
+<section>
+<header><span>CAD DESIGN PROJECT 5</span><span>03　/　VALIDATION</span></header>
+<h2>正確性驗證與實驗設計</h2>
+<h3>3.1　以獨立方法核對解與指標</h3>
+<p>解析器拒絕重複 ID、非法參照、存活區間錯誤及同一 FU 同週期衝突。C++ 驗證器將每個暫存器的區間重新排序，逐一檢查覆蓋和重疊，另由出生與死亡序列重算峰值。再從生產操作與消費紀錄建立唯一連線，檢查交換合法性、綁定不變、雙埠集合及所有 MUX 指標。15 項 CTest 均通過，包含 25 組非法輸入。</p>
+<table class="left"><tr><th>驗證問題</th><th>獨立檢查方式</th><th>實際結果</th></tr>
+<tr><td>固定流量匹配</td><td>枚舉四頂點候選邊子集</td><td>13,870 組成本相符，2,514 組正確拒絕</td></tr>
+<tr><td>加權鏈覆蓋</td><td>重算邊權並枚舉合法分組</td><td>1,366 例、2,428 個分組，最低成本相符</td></tr>
+<tr><td>埠指派</td><td>枚舉 6,040 種合法方向</td><td>745 組中 743 組達最低讀取連線</td></tr>
+<tr><td>正式輸出</td><td>Python 另讀輸入和 JSON</td><td>42 例 × 4 方法，168 份全部通過</td></tr></table>
+<div class="caption">表 1　小例窮舉檢查最佳值。大型案例檢查可行性及指標，未枚舉全域最佳解。</div>
+<p>例如兩列配對成本分別為 (−10, −9)、(−9, −2)，第一次選 −10 後，第二次須以反向邊撤銷先前選擇，才能由 −12 降至 −18。埠指派的兩組落差則來自同一個四操作反例的兩種綁定，詳見第 5 頁。</p>
+<h3>3.2　四種方法共用同一份排程</h3>
+<table><tr><th>綁定方法</th><th>保留原始埠順序</th><th>貪婪 PA</th></tr>
+<tr><td>Left-edge</td><td>M1</td><td>M2</td></tr><tr><td>k-cofamily</td><td>M3</td><td>M4</td></tr></table>
+<p>使用種子 42、43、44。從兩個外部值開始，主操作每隔三週期產生一值，讀取前一個結果及回看窗口內另一個更早的值，左右順序與可用 FU 由固定隨機序列決定。主操作前可加入讀取同一對值、不存回的額外操作，死亡時間取最後使用或出生中較晚者。</p>
+<p>基準回看窗口 12、8 個 FU、半數 ADD 其餘 SUB，每對額外讀取一次。20、50、100、200、500、1,000 值各三例，共 18 例。另固定 100 值，分別改窗口為 4 或 40、FU 為 4 或 16、額外讀取為 0 或 2、可交換 FU 比例為 0 或 1，共增加 24 例。</p>
+<h3>3.3　量測範圍</h3>
+<p>Apple M4 Pro、macOS 27.2.1、Apple Clang 21、CMake 4.4.3，C++17 Release 單執行緒。各例每法獨立執行三次，輪換先後，以穩定時鐘量測綁定（含建圖、流與還原）及 PA，排除解析、最終評估、驗證及 I/O。單次限時 60 秒，共 504 次均通過。每例時間取三次中位數，品質只計一次。尚未實測 Linux 或 GCC。</p>
+<footer><span>CAD 05　 /　MULTIPLEXER OPTIMIZATION</span><span>3 / 5</span></footer>
+</section>
+<section>
+<header><span>CAD DESIGN PROJECT 5</span><span>04　/　RESULTS</span></header>
+<h2>完整方法節省連線，效益隨規模改變</h2>
+<p>四法在每例使用相同的最少暫存器數，平均 9.29 個。42 例的平均總連線依 M1 到 M4 分別為 174.86、159.98、171.07、159.12。M4 的平均 MUX 輸入數最低（158.81），但邏輯 MUX 數略高於 M2（25.55 對 25.38）。</p>
+<div class="pair"><img src="../results/formal/figures/connectivity.svg"><div><b>圖 2　基準規模組的總連線</b><p>各規模取三個種子的平均。20 至 100 值時 M4 最低，從 200 值起 M2 最低。六種規模共 18 例，M4 對 M1 的平均改善為 5.82%。</p><p>全部 42 例中有 27 例是 100 值，故全體平均受這個規模影響較大。</p></div></div>
+<table><tr><th>方法比較</th><th>逐例平均降幅</th><th>合計降幅</th><th>改善／持平／退步</th></tr>
+<tr><td>M1 → M3　綁定</td><td>2.12%</td><td>2.17%</td><td>29 / 1 / 12</td></tr>
+<tr><td>M1 → M2　基準法加 PA</td><td>8.48%</td><td>8.51%</td><td>39 / 3 / 0</td></tr>
+<tr><td>M3 → M4　加權法加 PA</td><td>7.20%</td><td>6.99%</td><td>39 / 3 / 0</td></tr>
+<tr><td>M2 → M4　兩者都用 PA</td><td>0.74%</td><td>0.54%</td><td>25 / 2 / 15</td></tr>
+<tr><td><b>M1 → M4　完整方法</b></td><td><b>9.15%</b></td><td><b>9.00%</b></td><td><b>38 / 0 / 4</b></td></tr></table>
+<div class="caption">表 2　總連線降幅以 (前者 − 後者) / 前者計算。逐例平均給 42 例相同權重，合計降幅先加總連線再計算。M1 與 M4 的合計分別為 7,344 與 6,683。</div>
+<div class="pair"><img src="../results/formal/figures/runtime.svg"><div><b>圖 3　演算法時間（毫秒）</b><p>縱軸採對數刻度。每例三次取中位數，再取三個種子的中位數。M3 與 M4 接近重合。</p><p>1,000 值時，M4 綁定約 1,791 ms，PA 約 0.97 ms。此時 M2 總時間僅 1.175 ms，平均連線也較少（207 對 223.67）。</p></div></div>
+<p>規模從 20 增至 1,000 值時，平均 k 僅從 7.67 增至 9.67，相容邊數卻從 112 增至 493,763，增廣次數接近 990。稠密相容圖使流求解主導總時間。三次重複量測僅供描述趨勢，細微時間差不能視為顯著差異。</p>
+<footer><span>CAD 05　 /　MULTIPLEXER OPTIMIZATION</span><span>4 / 5</span></footer>
+</section>
+<section>
+<header><span>CAD DESIGN PROJECT 5</span><span>05　/　DISCUSSION</span></header>
+<h2>局部共享的收益何時能保留？</h2>
+<div class="pair" style="grid-template-columns:71% 1fr"><img src="../results/formal/figures/characteristics.svg"><div><b>圖 4　資料特性與降幅</b><p>固定 100 值，各列取三個種子平均。重疊率是存活區間重疊的值對占比。重用為每個 FU 的操作數，扇出為每值被讀取次數。</p><p>橘色表示退步。每次只調一項生成設定，實際統計可能連動。</p></div></div>
+<p>隨重疊率由 5.72% 增至 25.68%，平均 k 從 5 增至 20，加權綁定的平均改善從 −1.84% 增至 11.15%。每值讀取 1.96 次時改善 10.27%，讀取 5.88 次時僅 1.87%。增加讀取也提高 FU 重用，無法將變化完全歸因於扇出。全為 SUB 時，PA 沒有合法交換；全為 ADD 時，兩種綁定加上 PA 分別改善 19.62% 與 15.96%。</p>
+<h3>4.1　配對成本與實際連線的落差</h3>
+<p>M3 的配對成本在 42 例均低於 M1，但 12 例總連線增加。以 1,000 值、種子 42 為例，10 個暫存器與 8 個 FU 的寫入、讀取上限為 80 和 160。M3 兩側都達上限，共 240 條；M1 僅 218 條。PA 消除 9 條後，M4 仍有 231 條。相鄰配對可能重複計入同一目的地的收益，也忽略非相鄰值的共享。1,000 值組的 M4 平均比 M1 多 3.02% 連線。</p>
+<h3>4.2　貪婪交換的限制</h3>
+<p>同一加法器依序計算 a+b、a+e、b+c、d+c，五個值各占一個暫存器。只有 b 跨埠，單換第一或第三筆會使 a 或 c 新增為雙埠，因此停在 6 條。若同換前兩筆，則可到 5 條。另有案例的兩埠來源數由 (3,3) 變成 (1,4)，連線雖減少，最大 MUX 寬度卻增加。</p>
+<h3>5　結論</h3>
+<p>在本組資料上，PA 對兩種綁定都在 39 例改善、3 例持平。完整方法平均節省 9.15% 連線，但在大型基準組，Left-edge 加 PA 同時較快且連線較少。合成資料採主鏈及額外讀取，與原文的 LOPASS 電路及正規化方式不同。本文未量測 FPGA 面積、延遲或功耗。</p>
+<div class="ref"><b>工具與 AI 協助　</b>使用 OpenAI Codex 協助論文理解、演算法設計、程式實作、測試、統計、繪圖和報告整理。核心使用 C++ STL，輔助分析使用 Python 標準庫，測試及版本管理使用 CTest 與 Git，未使用外部最佳化求解器。<br>
+<b>[1]</b> D. Chen and J. Cong, “Register Binding and Port Assignment for Multiplexer Optimization,” ASP-DAC, pp. 68–73, 2004. DOI 10.1109/ASPDAC.2004.173.</div>
+<footer><span>CAD 05　 /　MULTIPLEXER OPTIMIZATION</span><span>5 / 5</span></footer>
+</section></html>

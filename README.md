@@ -1,6 +1,6 @@
 # CAD Project 5
 
-Chen 與 Cong（ASP-DAC 2004）的暫存器綁定與輸入埠指派。Checkpoint 4 支援 Left-edge 與 k-cofamily，兩者皆可搭配貪婪埠指派。核心只需 CPU 與 C++17 標準庫。
+Chen 與 Cong（ASP-DAC 2004）的暫存器綁定與輸入埠指派。本專案支援 Left-edge 與 k-cofamily，兩者皆可搭配貪婪埠指派。核心只需 CPU 與 C++17 標準庫。
 
 ## 編譯、測試及執行
 
@@ -19,11 +19,15 @@ cmake -E compare_files cases/sample.json build/result.json
 
 [範例輸入](cases/sample.txt)中 a、b 活到週期 3，c 與 d 分別只在週期 1、2 存活，因此峰值為 3。兩個生產 FU 共用寫入 R2，u 的兩埠各讀 R0、R1，v 的兩埠各有單一來源。故連線 2+4+2=8，邏輯 MUX 1+2=3，MUX 輸入 2+4=6。完整欄位見 [I/O 規格](PROJECT_SPEC.md) 與 [手算輸出](cases/sample.json)。
 
-不需 Python。日後若需輔助腳本，以 `python3 -m venv .venv` 建立環境，使用 `.venv/bin/python` 執行。
+編譯與求解不需 Python。執行實驗輔助腳本時，以 `python3 -m venv .venv` 建立環境，使用 `.venv/bin/python` 執行。
 
 [模型](ALGORITHMS.md) · [決策](docs/DECISIONS.md) · [實測進度](docs/PROGRESS.md) · [環境紀錄](docs/ENVIRONMENT.md) · [Linux 狀態](docs/LINUX_VALIDATION.md)
 
-使用 Codex 協助核讀 PDF、規格設計、C++ 實作與測試。組員姓名學號待提供。
+使用 Codex 協助核讀 PDF、規格設計、C++ 實作與測試。
+
+## 組員姓名與學號
+
+待提供。
 
 ## Checkpoint 3
 
@@ -72,3 +76,16 @@ python3 -m venv .venv
 ```
 
 僅重算已保存的統計與圖表可直接執行 summarize.py、figures.py。check_outputs.py 會用建置好的 cad5 逐一核對 JSON，暫存檔在 build/。measure 為額外計時目標，核心不依賴 Python。四種方法、控制變因、時間單位與已知限制見 EXPERIMENTS.md。Linux 與 GCC 尚未實測。
+
+## 從 GitHub 取得原始碼後驗證
+
+在專案根目錄執行 `sh scripts/check_build.sh`。此腳本在 build/ 下開新目錄，以 CMake 偵測的編譯器進行 Release 建置、CTest、範例 JSON 比對、四種方法試跑及正式案例 M4 量測。使用單一組態產生器（例如 Make 或 Ninja）。不需要 Python 或原開發機上的任何檔案。
+
+Linux 若有安裝 GCC 或 Clang，可以分別指定：
+
+```sh
+CXX=g++ sh scripts/check_build.sh
+CXX=clang++ sh scripts/check_build.sh
+```
+
+編譯器名稱只用於選擇測試環境，未指定時由 CMake 自動偵測。以往實驗的機器與版本僅為紀錄。Git 內含 report/report.html 和重現所需資料。參考 PDF、生成的 delivery/、build/ 和 .venv/ 均不隨 Git 散布。根目錄的 check_submission.sh 專供本機已有交付檔時驗收，不是從 GitHub 編譯的步驟。
